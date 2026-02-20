@@ -1,0 +1,28 @@
+rate_limit:
+  defaults:
+    max: 20
+    window_sec: 60
+    key_strategy: ip_policy
+    status_code: 429
+    message: Too Many Requests
+    skip_failed: false
+    skip_successful: false
+
+  endpoints:
+    signup:
+      max: 3
+      window_sec: 3600
+      key_strategy: ip_policy
+      message: Signup rate limit exceeded
+
+    login:
+      max: 5
+      window_sec: 60
+      key_strategy: ip_policy
+      message: Login rate limit exceeded
+
+    refresh_token:
+      max: 10
+      window_sec: 60
+      key_strategy: ip_policy
+      message: Refresh rate limit exceeded

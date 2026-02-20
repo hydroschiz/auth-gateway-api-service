@@ -1,0 +1,38 @@
+# Gateway routes configuration
+#
+# This file defines upstream routing rules for the gateway.
+# Each entry maps an incoming path to a target service.
+#
+# Fields:
+# - path: Incoming route pattern (Fiber-style). Example: /api/users/*
+# - target: Upstream base URL (scheme + host + port).
+# - strip_prefix: Optional prefix to remove before proxying.
+# - auth_required: If true, requires a valid access token.
+# - admin_only: If true, requires admin privileges.
+#
+# Notes:
+# - auth_required and admin_only are independent flags.
+# - If admin_only is true, auth_required should also be true.
+
+gateway:
+  routes:
+    # Public service (no auth)
+    - path: /public/*
+      target: http://public-service:8083
+      strip_prefix: /public
+      auth_required: false
+      admin_only: false
+
+    # User service (auth required)
+    - path: /api/users/*
+      target: http://users-service:8081
+      strip_prefix: /api
+      auth_required: true
+      admin_only: false
+
+    # Admin service (admin only)
+    - path: /api/admin/*
+      target: http://admin-service:8082
+      strip_prefix: /api
+      auth_required: true
+      admin_only: true
